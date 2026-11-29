@@ -3,6 +3,15 @@ name: s3-image-upload-thing
 services:
   s3-upload-client:
     container_name: s3-upload-client
+    labels:
+      # On the hub's Apps page (home-hub ADR 0022)
+      hub.id: s3-image-upload
+      hub.name: S3 Image Upload
+      hub.group: Dev
+      hub.description: Image uploads and variants
+      hub.url: https://s3-image-upload.home.ashmatrix.com
+      hub.probe: http://192.168.0.3:5100/
+      hub.order: '310'
     build:
       context: .
       dockerfile: ./client/Dockerfile
